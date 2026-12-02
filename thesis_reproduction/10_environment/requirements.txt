@@ -1,0 +1,21 @@
+# Third-party packages imported by the packaged code (found by a static AST scan of all .py files
+# and notebook code cells).
+# The versions are those INSTALLED on the author's local Windows machine (Python 3.13.3) on 2 Dec 2026.
+# Local scripts were run with these versions. The final training ran on Google Colab with
+# Colab's default packages; those versions were not recorded (see environment_notes.md).
+# The versions below are an observed environment, not a tested lock file.
+numpy==2.2.5
+pandas==2.2.3
+scipy==1.16.2
+torch==2.7.0            # local build was the CPU wheel (2.7.0+cpu); Colab used a CUDA build
+netCDF4==1.7.3
+xarray==2025.4.0
+matplotlib==3.10.3
+cartopy==0.25.0
+shapely==2.1.1
+scikit-learn==1.7.2
+statsmodels==0.14.6     # NOT jump detection v3 (model.py) only
+pillow==11.2.1          # f1_thesis_figures.py only
+requests==2.32.3        # NGL / EOST downloaders only
+# global-land-mask==1.0.0   # only supplementary_experiments/predecessor_runs notebook
+# google.colab              # Colab runtime only (drive.mount); not pip-installable elsewhere

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loadsep"
+version = "1.0.0"
+description = "Separation of NTAL, NTOL, HYDL and noise from single-station GNSS vertical time series with a patch-based Transformer"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Rohollah Naeijian" }]
+requires-python = ">=3.10"
+keywords = ["GNSS", "geodesy", "loading", "hydrology", "deep learning", "transformer", "source separation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# Lower bounds only: the thesis environment is documented in docs/reproducibility.md; versions are not pinned here
+# so the package installs next to other software. requirements-thesis.txt lists the exact local versions.
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "torch>=2.0",
+    "netCDF4>=1.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7", "cartopy>=0.22"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+loadsep = "loadsep.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "model: runs a forward pass of the network (executed in CI and Colab; skipped with -m 'not model')",
+    "checkpoint: needs models/patchformer_thesis.pt",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["thesis_reproduction"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E701", "E702", "E741"]   # compact one-line statements and short math names kept from the thesis code

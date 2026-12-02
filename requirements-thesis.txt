@@ -1,0 +1,17 @@
+# Exact package versions of the machine on which the local thesis scripts (thesis_reproduction/) were run,
+# Windows, Python 3.13.3. The thesis training ran on Google Colab, whose versions were not recorded.
+# For the package itself, `pip install -e .` is enough (pyproject.toml lists lower bounds only).
+numpy==2.2.5
+pandas==2.2.3
+scipy==1.16.2
+torch==2.7.0
+netCDF4==1.7.3
+xarray==2025.4.0
+matplotlib==3.10.3
+cartopy==0.25.0
+shapely==2.1.1
+scikit-learn==1.7.2
+statsmodels==0.14.6
+pillow==11.2.1
+requests==2.32.3
+pyyaml==6.0.2

@@ -1,0 +1,9 @@
+# Small configuration to check an installation on your own grids in minutes (CPU is enough).
+# It does NOT reproduce the thesis; use closed_loop_thesis.yaml for that.
+name: smoke_test
+out_dir: runs
+data:
+  data_dir: data/grids
+  files: {NTAL: NTAL_1deg.nc, NTOL: NTOL_1deg.nc, HYDL: HYDL_1deg.nc, Noise: Noise_1deg.nc}
+split: {n_sampled: 300, n_train: 200, n_val: 100}
+train: {epochs: 2, patience: 2, batch: 16, device: auto}

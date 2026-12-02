@@ -1,0 +1,5 @@
+# Keep the frozen archive byte-identical: no line-ending conversion, so checksums.sha256 stays valid.
+thesis_reproduction/** -text
+results/** -text
+*.pt binary
+*.ipynb -text

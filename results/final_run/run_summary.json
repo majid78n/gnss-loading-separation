@@ -1,0 +1,25 @@
+{
+  "n_candidates": 21535,
+  "n_train": 8000,
+  "n_val": 2000,
+  "n_test": 11535,
+  "best_epoch": 214,
+  "epochs_run": 220,
+  "early_stopping_triggered": false,
+  "train_loss_at_best": 0.2112659066915512,
+  "val_loss_at_best": 0.263205885887146,
+  "lambda_c": {
+    "NTAL": 7.665217365094995,
+    "NTOL": 80.63810683087598,
+    "HYDL": 6.16706114248547,
+    "Noise": 1.4635570782578236
+  },
+  "n_parameters": 550656,
+  "recon_rmse_norm": {
+    "train": 0.03835800046482802,
+    "val": 0.038155065450034345,
+    "test": 0.038222582269451216
+  },
+  "noise_vs_summed_loading_error_corr": -0.985132814648402,
+  "noise_file": "Noise_1deg_Hector_direct_rechunked.nc"
+}

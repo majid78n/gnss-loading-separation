@@ -1,0 +1,46 @@
+# Closed-loop experiment of the thesis (run "patchformer_land_4src_direct_noise_8k2k", thesis Table B.1).
+# Every value is the one used for the released checkpoint. Only the two paths need changing.
+name: patchformer_land_4src_direct_noise_8k2k
+out_dir: runs                       # results go to runs/<name>/
+
+data:
+  data_dir: data/grids              # folder holding the four files below
+  files:
+    NTAL: NTAL_1deg.nc
+    NTOL: NTOL_1deg.nc
+    HYDL: HYDL_1deg.nc
+    Noise: Noise_1deg_Hector_direct_rechunked.nc   # thesis noise cube; or the output of `loadsep make-noise`
+  variable: up
+  read_block_days: 512
+
+split:                              # thesis Sect. 2.1
+  n_sampled: 10000                  # cells drawn for training + validation
+  n_train: 8000
+  n_val: 2000                       # all other candidate cells are the test set (11,535 in the thesis)
+
+model:                              # thesis Sect. 2.3.1
+  patch: 32
+  d_model: 128
+  n_heads: 4
+  n_layers: 4
+  d_ff: 256
+  dropout: 0.1
+  max_patches: 4096
+
+loss:                               # thesis Sect. 2.3.2
+  w_src: [1.0, 2.0, 1.0, 0.2]       # NTAL, NTOL, HYDL, Noise
+  w_recon: 0.5
+
+train:                              # thesis Sect. 2.3.3
+  epochs: 220
+  patience: 40
+  batch: 16
+  lr: 0.001
+  eval_batch: 64
+  seed: 0
+  deterministic: false              # the thesis run did not force deterministic GPU kernels
+  device: auto
+  log_every: 5
+
+eval:
+  chunk: 512

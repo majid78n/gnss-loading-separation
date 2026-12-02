@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the thesis below and this repository."
+title: "loadsep: separation of NTAL, NTOL, HYDL and noise from single-station GNSS vertical time series with a patch-based Transformer"
+type: software
+version: 1.0.0
+date-released: "2026-12-02"
+license: MIT
+authors:
+  - family-names: Naeijian
+    given-names: Rohollah
+repository-code: "https://github.com/majid78n/gnss-loading-separation"
+# doi: 10.5281/zenodo.XXXXXXX   # TODO: archive a release on Zenodo and add the DOI
+references:
+  - type: thesis
+    title: "Separation of Atmospheric, Oceanic, and Hydrological Loading from Single-Station GNSS Vertical Time Series with a Patch-based Transformer"
+    authors:
+      - family-names: Naeijian
+        given-names: Rohollah
+    thesis-type: "Master's thesis"
+    institution:
+      name: "Politecnico di Milano"
+    year: 2026
+    notes: "Research carried out at ETH Zürich, Space Geodesy group."

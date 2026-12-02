@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data and results produced by users (never commit large data)
+/data/
+/runs/
+*.nc
+*.nc.part
+*.npy
+*.npz
+# Exception: the released checkpoint and the small thesis result tables are tracked on purpose
+!models/*.pt
+!results/final_run/**
+
+# Secrets / local settings
+.env
+*.netrc
+_netrc
+.claude/
+.vscode/
+.idea/
