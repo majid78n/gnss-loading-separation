@@ -17,13 +17,13 @@ Work through this list before making the repository public. Delete this file, or
 
 ## Should do
 
-- [ ] **Archive DOI.** Create the GitHub repository and push:
+- [ ] **Archive DOI.** (The repository is created and pushed: https://github.com/majid78n/gnss-loading-separation.) Original instructions:
   ```bash
   git init && git add . && git commit -m "Release 1.0.0" && git branch -M main
   git remote add origin https://github.com/majid78n/gnss-loading-separation.git && git push -u origin main
   ```
   Then enable the Zenodo GitHub integration, make release `v1.0.0`, and add the DOI badge to the README and the DOI to `CITATION.cff`.
-- [ ] **CI.** Check that the `tests` workflow passes on GitHub Actions.
+- [x] **CI.** The `tests` workflow passes on GitHub Actions (Python 3.10 and 3.12).
 - [ ] **Branch protection.** Protect `main` and require CI before merging.
 - [ ] **Issue templates.** Add a bug report and a question template.
 
